@@ -1,0 +1,33 @@
+---
+import { skills } from '../data/profile';
+import SectionHeading from './SectionHeading.astro';
+
+const groups = [
+  { label: 'Languages', items: skills.languages },
+  { label: 'Frameworks', items: skills.frameworks },
+  { label: 'Databases', items: skills.databases },
+  { label: 'Tools & Infra', items: skills.tools },
+  { label: 'AI Tools', items: skills.aiTools },
+];
+---
+
+<section class="border-t border-surface-2/60 py-16 md:py-24">
+  <div class="container">
+    <SectionHeading id="skills" index="05" kicker="toolkit" title="Skills" />
+
+    <dl class="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
+      {
+        groups.map((g) => (
+          <div>
+            <dt class="font-mono text-sm font-medium text-accent-500">{g.label}</dt>
+            <dd class="mt-3 flex flex-wrap gap-2">
+              {g.items.map((s) => (
+                <span class="rounded-lg border border-surface-3 bg-surface-1 px-3 py-1.5 text-sm text-ink-100">{s}</span>
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>

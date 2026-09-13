@@ -1,0 +1,81 @@
+---
+import { getCollection } from 'astro:content';
+import SectionHeading from './SectionHeading.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="border-t border-surface-2/60 py-16 md:py-24">
+  <div class="container">
+    <SectionHeading id="projects" index="04" kicker="things i've built" title="Featured Projects" />
+
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {
+        projects.map((p) => {
+          const d = p.data;
+          return (
+            <article class="group flex flex-col rounded-xl border border-surface-2 bg-surface-1 p-6 transition-colors hover:border-surface-3">
+              <div class="flex items-start justify-between gap-4">
+                <span class="rounded-full border border-surface-3 px-2.5 py-0.5 font-mono text-xs text-accent-500">{d.tag}</span>
+                <div class="flex items-center gap-1">
+                  {d.github && (
+                    <a href={d.github} target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label={`${d.title} source code on GitHub`} title="Source code">
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                      </svg>
+                    </a>
+                  )}
+                  {d.website && (
+                    <a href={d.website} target="_blank" rel="noopener noreferrer" class="icon-btn card-link-arrow" aria-label={`${d.title} live site`} title="Live site">
+                      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M8 7h9v9" />
+                      </svg>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <h3 class="mt-4 text-lg font-semibold text-ink-100">{d.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-400">{d.summary}</p>
+
+              {d.highlights.length > 0 && (
+                <ul class="mt-4 space-y-2">
+                  {d.highlights.map((h) => (
+                    <li class="flex gap-2.5 text-sm leading-relaxed text-ink-400">
+                      <span class="mt-0.5 text-accent-500" aria-hidden="true">▹</span>
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <ul class="mt-5 flex flex-wrap gap-2 pt-1" aria-label="Tech stack">
+                {d.stack.map((t) => (
+                  <li class="rounded-full bg-surface-2 px-2.5 py-1 font-mono text-xs text-ink-300">{t}</li>
+                ))}
+              </ul>
+
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-1 border-t border-surface-2/70 pt-4 font-mono text-sm">
+                {d.website && (
+                  <a href={d.website} target="_blank" rel="noopener noreferrer" class="text-ink-400 transition-colors hover:text-accent-500">
+                    {d.websiteLabel ?? 'Live site'} ↗
+                  </a>
+                )}
+                {d.website2 && (
+                  <a href={d.website2} target="_blank" rel="noopener noreferrer" class="text-ink-400 transition-colors hover:text-accent-500">
+                    {d.website2Label ?? 'Live site'} ↗
+                  </a>
+                )}
+                {d.github && (
+                  <a href={d.github} target="_blank" rel="noopener noreferrer" class="text-ink-400 transition-colors hover:text-accent-500">
+                    source ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

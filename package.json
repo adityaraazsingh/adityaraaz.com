@@ -1,0 +1,23 @@
+{
+  "name": "aditya-raj-singh-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.2.1",
+    "@fontsource-variable/inter": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "@tailwindcss/vite": "^4.0.6",
+    "astro": "^5.2.0",
+    "tailwindcss": "^4.0.6",
+    "typescript": "^5.7.2"
+  }
+}

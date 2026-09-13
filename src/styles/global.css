@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Accent — used sparingly. Swap this one line to re-theme the site. */
+  --color-accent-400: oklch(0.795 0.152 78);
+  --color-accent-500: oklch(0.76 0.17 76);
+  --color-accent-600: oklch(0.71 0.155 74);
+
+  --color-surface-0: oklch(0.145 0.005 260);
+  --color-surface-1: oklch(0.18 0.005 260);
+  --color-surface-2: oklch(0.22 0.005 260);
+  --color-surface-3: oklch(0.27 0.005 260);
+  --color-ink-100: oklch(0.96 0.003 260);
+  --color-ink-300: oklch(0.76 0.004 260);
+  --color-ink-400: oklch(0.63 0.005 260);
+  --color-ink-500: oklch(0.5 0.005 260);
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-surface-0 font-sans text-ink-300 antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  ::selection {
+    background: var(--color-accent-500);
+    color: var(--color-surface-0);
+  }
+
+  /* Visible, consistent focus for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Utilities ---------- */
+@utility section-anchor-offset {
+  scroll-margin-top: 5.5rem;
+}
+
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 72rem;
+  padding-inline: 1.5rem;
+
+  @media (min-width: 768px) {
+    padding-inline: 2.5rem;
+  }
+}
+
+@utility icon-btn {
+  @apply inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-400 transition-colors hover:bg-surface-2 hover:text-ink-100;
+}
+
+/* ---------- Syntax-highlight-like monospace kicker ---------- */
+@utility kicker {
+  @apply font-mono text-sm font-medium text-accent-500;
+}
+
+/* ---------- Project card hover arrow ---------- */
+.card-link-arrow {
+  transition: transform 0.2s ease;
+}
+.group:hover .card-link-arrow {
+  transform: translate(3px, -3px);
+}

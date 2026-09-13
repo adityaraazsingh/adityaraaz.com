@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="404 — Page Not Found">
+  <Nav />
+  <main id="main" class="container flex min-h-[70svh] flex-col items-center justify-center py-20 text-center">
+    <p class="kicker">error 404</p>
+    <h1 class="mt-4 text-4xl font-bold tracking-tight text-ink-100 sm:text-5xl">Page not found<span class="text-accent-500">.</span></h1>
+    <p class="mt-4 max-w-md text-ink-400">
+      The page you're looking for doesn't exist or has been moved. Let's get you back on track.
+    </p>
+    <a
+      href="/"
+      class="mt-8 inline-flex h-11 items-center rounded-lg bg-accent-500 px-5 font-medium text-surface-0 transition-colors hover:bg-accent-400"
+    >
+      ← Back Home
+    </a>
+  </main>
+  <Footer />
+</BaseLayout>

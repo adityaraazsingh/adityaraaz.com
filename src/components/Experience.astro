@@ -1,0 +1,40 @@
+---
+import { experience } from '../data/profile';
+import SectionHeading from './SectionHeading.astro';
+---
+
+<section class="border-t border-surface-2/60 py-16 md:py-24">
+  <div class="container">
+    <SectionHeading id="experience" index="02" kicker="work history" title="Experience" />
+
+    <ol class="mt-10 space-y-12">
+      {
+        experience.map((job) => (
+          <li class="relative border-l border-surface-3 pl-6 md:pl-10">
+            <span class="absolute -left-[7px] top-1.5 h-3.5 w-3.5 rounded-full border-2 border-accent-500 bg-surface-0" aria-hidden="true" />
+
+            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+              <h3 class="text-lg font-semibold text-ink-100 md:text-xl">
+                {job.role} · <span class="text-accent-500">{job.company}</span>
+              </h3>
+              <p class="font-mono text-sm text-ink-500">
+                {job.start} — {job.end}
+              </p>
+            </div>
+
+            <p class="mt-1 text-sm text-ink-500">{job.location}</p>
+
+            <ul class="mt-5 space-y-2.5">
+              {job.bullets.map((b) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-ink-300 md:text-base">
+                  <span class="mt-1 text-accent-500" aria-hidden="true">▹</span>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
