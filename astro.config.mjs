@@ -6,8 +6,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  // Production URL, served by GitHub Pages with the custom domain in public/CNAME
-  site: 'https://adityaraaz.com',
+  // GitHub Pages project site: https://adityaraazsingh.github.io/adityaraaz.com/
+  site: 'https://adityaraazsingh.github.io',
+  base: '/adityaraaz.com',
   output: 'static',
   integrations: [sitemap(), icon()],
   vite: {

@@ -13,7 +13,7 @@ export const site = {
     'Java · Spring Boot · Angular · Next.js — 1+ year of remote, production-level experience building enterprise web applications end to end.',
   description:
     'Aditya Raj Singh — Full Stack Developer (Java / Spring Boot, Angular, Next.js) with 1+ year of remote, production-level experience. GATE-qualified (CS, 2025), currently pursuing M.Tech at NIT Silchar.',
-  url: 'https://adityaraaz.com', // keep in sync with astro.config.mjs
+  url: 'https://adityaraazsingh.github.io/adityaraaz.com/', // keep in sync with astro.config.mjs
   location: 'Silchar, India',
   resumeDriveViewer: 'https://drive.google.com/file/d/1S6R6Le2VLh7MRWns-vqjC-wPv0qA9xel/view?usp=sharing',
   resumeDriveDownload: 'https://drive.google.com/uc?export=download&id=1S6R6Le2VLh7MRWns-vqjC-wPv0qA9xel',
